@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% block title %}JobGuard AI — AI-Powered Fake Job Detection{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="landing-hero">
+
+    <div class="hero-left">
+
+        <span class="hero-tag">
+            AI-Powered Fraud Detection
+        </span>
+
+        <h1>
+            Protect Yourself From
+            <span>Fake Job Advertisements</span>
+        </h1>
+
+        <p>
+            Detect fraudulent job advertisements before applying using
+            our AI-powered fraud detection system.
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('main.submit_job') }}" class="btn btn-primary">
+                    Analyze Job
+                </a>
+
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline">
+                    Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+                    Get Started
+                </a>
+
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline">
+                    Log In
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="analysis-preview">
+
+            <div class="analysis-header">
+
+                <h3>AI Fraud Analysis</h3>
+
+                <span class="badge badge-high">
+                    HIGH RISK
+                </span>
+
+            </div>
+
+            <div class="analysis-score">
+
+                <p>Fraud Score</p>
+
+                <h2>87%</h2>
+
+            </div>
+
+            <div class="analysis-row">
+
+                <span>Confidence</span>
+
+                <strong>96%</strong>
+
+            </div>
+
+            <hr>
+
+            <h4>Detected Indicators</h4>
+
+            <ul>
+
+                <li>✓ Suspicious recruiter email</li>
+
+                <li>✓ Unrealistic salary</li>
+
+                <li>✓ Missing company website</li>
+
+            </ul>
+
+            <div class="recommendation-box">
+
+                <strong>Recommendation</strong>
+
+                <p>Avoid Applying</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="statistics">
+
+    <div class="stat-box">
+
+        <h2>10K+</h2>
+
+        <p>Jobs Analysed</p>
+
+    </div>
+
+    <div class="stat-box">
+
+        <h2>96%</h2>
+
+        <p>Accuracy</p>
+
+    </div>
+
+    <div class="stat-box">
+
+        <h2>2.8s</h2>
+
+        <p>Average Speed</p>
+
+    </div>
+
+    <div class="stat-box">
+
+        <h2>500+</h2>
+
+        <p>Users</p>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section">
+
+    <div class="section-title">
+
+        <h2>Main Features</h2>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <h3>Submit Job</h3>
+
+            <p>Paste a job advertisement for instant analysis.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>AI Analysis</h3>
+
+            <p>Machine learning detects recruitment fraud patterns.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Fraud Report</h3>
+
+            <p>Receive a fraud score and recommendation.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="how-it-works">
+
+    <div class="section-title">
+
+        <h2>How It Works</h2>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-circle">1</div>
+
+            <p>Submit</p>
+
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+
+            <div class="step-circle">2</div>
+
+            <p>Analyze</p>
+
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+
+            <div class="step-circle">3</div>
+
+            <p>Results</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="features-section">
+
+    <div class="section-title">
+
+        <h2>Why Choose JobGuard AI?</h2>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>AI Powered</h3>
+            <p>Advanced machine learning detection.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Fast Analysis</h3>
+            <p>Results in only a few seconds.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Secure</h3>
+            <p>Your reports remain protected.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Accurate</h3>
+            <p>High fraud detection accuracy.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Easy to Use</h3>
+            <p>Simple interface for job seekers.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Detailed Reports</h3>
+            <p>Understand every prediction.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+
+    <h2>Ready to Analyze a Job Advertisement?</h2>
+
+    <p>Start using JobGuard AI today.</p>
+
+    {% if current_user.is_authenticated %}
+
+        <a href="{{ url_for('main.submit_job') }}" class="btn btn-primary">
+
+            Analyze Job
+
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+
+            Create Free Account
+
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

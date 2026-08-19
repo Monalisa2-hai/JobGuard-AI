@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}All Reports — JobGuard AI{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>All Analysis Reports</h1>
+    <p>Every job posting submitted across the platform.</p>
+  </div>
+</div>
+
+{% if jobs %}
+  <div class="card" style="padding:0;">
+    <table>
+      <thead>
+        <tr>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Submitted By</th>
+          <th>Date</th>
+          <th>Risk Level</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs %}
+          <tr>
+            <td>{{ job.title }}</td>
+            <td>{{ job.company or "—" }}</td>
+            <td>{{ job.submitted_by.name }}</td>
+            <td>{{ job.date_submitted.strftime('%d %b %Y') }}</td>
+            <td>
+              {% if job.analyses %}
+                {% set risk = job.analyses[-1].risk_level %}
+                <span class="badge badge-{{ risk|lower }}">{{ risk }}</span>
+              {% else %}
+                <span class="badge badge-neutral">Pending</span>
+              {% endif %}
+            </td>
+           <td><a href="{{ url_for('admin.report_view', job_id=job.job_id) }}">View →</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="card empty-state"><p>No job posts submitted yet.</p></div>
+{% endif %}
+
+{% endblock %}

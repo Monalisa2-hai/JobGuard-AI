@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — JobGuard AI{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>Admin Dashboard</h1>
+    <p>Platform-wide overview of users and job fraud analyses.</p>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="value">{{ total_users }}</div>
+    <div class="label">Registered Job Seekers</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="value">{{ total_jobs }}</div>
+    <div class="label">Job Posts Analyzed</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="value" style="color: var(--risk-high);">
+      {{ high_risk_count }}
+    </div>
+    <div class="label">High Risk Flags</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="value" style="color: var(--risk-medium);">
+      {{ medium_risk_count }}
+    </div>
+    <div class="label">Medium Risk Flags</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="value" style="color: var(--risk-low);">
+      {{ low_risk_count }}
+    </div>
+    <div class="label">Low Risk Flags</div>
+  </div>
+</div>
+
+{% set risk_total = (high_risk_count + medium_risk_count + low_risk_count) %}
+
+{% if risk_total > 0 %}
+<div class="card">
+  <h3>Risk Distribution</h3>
+
+  <div class="bar-chart">
+
+    <div class="bar-row low">
+      <div class="bar-label">Low</div>
+      <div class="bar-track">
+        <div class="bar-fill"
+             style="width: {{ (low_risk_count / risk_total * 100) | round(1) }}%;">
+        </div>
+      </div>
+      <div class="bar-count">{{ low_risk_count }}</div>
+    </div>
+
+    <div class="bar-row medium">
+      <div class="bar-label">Medium</div>
+      <div class="bar-track">
+        <div class="bar-fill"
+             style="width: {{ (medium_risk_count / risk_total * 100) | round(1) }}%;">
+        </div>
+      </div>
+      <div class="bar-count">{{ medium_risk_count }}</div>
+    </div>
+
+    <div class="bar-row high">
+      <div class="bar-label">High</div>
+      <div class="bar-track">
+        <div class="bar-fill"
+             style="width: {{ (high_risk_count / risk_total * 100) | round(1) }}%;">
+        </div>
+      </div>
+      <div class="bar-count">{{ high_risk_count }}</div>
+    </div>
+
+  </div>
+</div>
+{% endif %}
+
+
+<div class="card" style="padding:0;">
+
+  <div style="padding:20px 24px 0;">
+    <h3>Recently Submitted Job Posts</h3>
+  </div>
+
+  {% if recent_jobs %}
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Job Title</th>
+        <th>Submitted By</th>
+        <th>Submitted</th>
+        <th>Risk Level</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      {% for job in recent_jobs %}
+
+      <tr>
+
+        <td>{{ job.title }}</td>
+
+        <td>{{ job.submitted_by.name }}</td>
+
+        <td>{{ job.date_submitted.strftime('%d %b %Y') }}</td>
+
+        <td>
+
+          {% if job.analyses %}
+
+            {% set risk = job.analyses[-1].risk_level %}
+
+            <span class="badge badge-{{ risk|lower }}">
+              {{ risk }}
+            </span>
+
+          {% else %}
+
+            <span class="badge badge-neutral">
+              Pending
+            </span>
+
+          {% endif %}
+
+        </td>
+
+      </tr>
+
+      {% endfor %}
+
+    </tbody>
+
+  </table>
+
+  {% else %}
+
+  <div class="empty-state">
+    <p>No job posts submitted yet.</p>
+  </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}

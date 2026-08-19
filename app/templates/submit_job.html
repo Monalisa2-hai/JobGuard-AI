@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+{% block title %}Analyze a Job Post — JobGuard AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Analyze a Job Advertisement</h1>
+        <p>
+            Paste a job advertisement URL to automatically extract the details,
+            or complete the form manually.
+        </p>
+    </div>
+</div>
+
+<!-- ================= URL FETCH ================= -->
+
+<div class="card url-card">
+
+    <h3>Fetch Job Details from URL</h3>
+
+    <p>
+        Paste a job advertisement link below and JobGuard AI will
+        automatically extract the available information.
+    </p>
+
+    <div class="url-fetch">
+
+        <input
+            type="url"
+            id="job_url"
+            placeholder="https://company.com/jobs/software-engineer">
+
+        <button
+            type="button"
+            class="btn btn-outline"
+            id="fetchJobBtn">
+
+            Fetch Details
+
+        </button>
+
+    </div>
+
+    <small>
+        Supported on many company career websites, universities,
+        NGOs and government recruitment portals.
+    </small>
+
+</div>
+
+<!-- ================= MANUAL FORM ================= -->
+
+<div class="card">
+
+<form method="POST" action="{{ url_for('main.submit_job') }}">
+
+    <div class="form-group">
+
+        <label for="title">Job Title *</label>
+
+        <input
+            type="text"
+            id="title"
+            name="title"
+            required
+            placeholder="e.g. Remote Data Analyst">
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="company">Company Name</label>
+
+        <input
+            type="text"
+            id="company"
+            name="company"
+            placeholder="e.g. Microsoft">
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="category_id">Category</label>
+
+        <select id="category_id" name="category_id">
+
+            <option value="">Select Category</option>
+
+            {% for cat in categories %}
+                <option value="{{ cat.category_id }}">
+                    {{ cat.category_name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="employment_type">Employment Type</label>
+
+        <select id="employment_type" name="employment_type">
+
+            <option value="">Not Specified</option>
+
+            <option value="Full-time">Full-time</option>
+
+            <option value="Part-time">Part-time</option>
+
+            <option value="Contract">Contract</option>
+
+            <option value="Temporary">Temporary</option>
+
+            <option value="Internship">Internship</option>
+
+        </select>
+
+    </div>
+    <div class="form-group">
+
+    <label for="required_experience">Required Experience</label>
+
+    <select id="required_experience" name="required_experience">
+
+        <option value="">Not Specified</option>
+        <option value="Internship">Internship</option>
+        <option value="Entry level">Entry Level</option>
+        <option value="Associate">Associate</option>
+        <option value="Mid-Senior level">Mid-Senior Level</option>
+        <option value="Director">Director</option>
+        <option value="Executive">Executive</option>
+
+    </select>
+
+</div>
+    <div class="form-group">
+
+    <label for="required_education">Required Education</label>
+
+    <select id="required_education" name="required_education">
+
+        <option value="">Not Specified</option>
+        <option value="High School">High School</option>
+        <option value="Associate Degree">Associate Degree</option>
+        <option value="Bachelor's Degree">Bachelor's Degree</option>
+        <option value="Master's Degree">Master's Degree</option>
+        <option value="Doctorate">Doctorate</option>
+
+    </select>
+
+</div>
+<div class="form-group">
+
+    <label for="industry">Industry</label>
+
+    <select id="industry" name="industry">
+
+        <option value="">Select Industry</option>
+        <option value="Information Technology">Information Technology</option>
+        <option value="Healthcare">Healthcare</option>
+        <option value="Finance">Finance</option>
+        <option value="Education">Education</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Telecommunications">Telecommunications</option>
+        <option value="Government">Government</option>
+        <option value="Nonprofit">Nonprofit</option>
+        <option value="Manufacturing">Manufacturing</option>
+        <option value="Other">Other</option>
+
+    </select>
+
+</div>
+<div class="form-group">
+
+    <label for="job_function">Job Function</label>
+
+    <select id="job_function" name="job_function">
+
+        <option value="">Select Job Function</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Information Technology">Information Technology</option>
+        <option value="Sales">Sales</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Customer Service">Customer Service</option>
+        <option value="Human Resources">Human Resources</option>
+        <option value="Accounting">Accounting</option>
+        <option value="Operations">Operations</option>
+        <option value="Administrative">Administrative</option>
+        <option value="Finance">Finance</option>
+        <option value="Other">Other</option>
+
+    </select>
+
+</div>
+    <div class="form-group">
+
+        <label for="description">Job Description *</label>
+
+        <textarea
+            id="description"
+            name="description"
+            rows="7"
+            required
+            placeholder="Paste the job description here..."></textarea>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="requirements">Requirements</label>
+
+        <textarea
+            id="requirements"
+            name="requirements"
+            rows="4"
+            placeholder="Qualifications, skills, experience..."></textarea>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="benefits">Benefits</label>
+
+        <textarea
+            id="benefits"
+            name="benefits"
+            rows="3"
+            placeholder="Salary, allowances, bonuses..."></textarea>
+
+    </div>
+
+    <div class="checkbox-row">
+
+        <input
+            type="checkbox"
+            id="telecommuting"
+            name="telecommuting">
+
+        <label for="telecommuting">
+
+            Remote / Work From Home
+
+        </label>
+
+    </div>
+
+    <div class="checkbox-row">
+
+        <input
+            type="checkbox"
+            id="has_company_logo"
+            name="has_company_logo">
+
+        <label for="has_company_logo">
+
+            Company Logo Included
+
+        </label>
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-primary"
+        id="analyzeBtn">
+
+        Run Fraud Analysis
+
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+
+<script>
+
+const analyzeBtn = document.getElementById("analyzeBtn");
+
+document.querySelector("form").addEventListener("submit", function () {
+
+    analyzeBtn.disabled = true;
+    analyzeBtn.innerHTML = "Analyzing...";
+
+});
+
+document.getElementById("fetchJobBtn").addEventListener("click", async () => {
+
+    const url = document.getElementById("job_url").value.trim();
+    const fetchBtn = document.getElementById("fetchJobBtn");
+
+    if (!url) {
+        alert("Please enter a job URL.");
+        return;
+    }
+
+    fetchBtn.disabled = true;
+    fetchBtn.innerHTML = "Fetching...";
+
+    try {
+
+        const response = await fetch("/extract-job", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                url: url
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            document.getElementById("title").value = data.title || "";
+            document.getElementById("company").value = data.company || "";
+            document.getElementById("description").value = data.description || "";
+            document.getElementById("requirements").value = data.requirements || "";
+            document.getElementById("benefits").value = data.benefits || "";
+            document.getElementById("employment_type").value = data.employment_type || "";
+            document.getElementById("required_experience").value = data.required_experience || "";
+            document.getElementById("required_education").value = data.required_education || "";
+            document.getElementById("industry").value = data.industry || "";
+            document.getElementById("job_function").value = data.job_function || "";
+
+        } else {
+
+            alert(data.error);
+
+        }
+
+    } catch (error) {
+
+        alert("Unable to connect to the server.");
+
+    } finally {
+
+        fetchBtn.disabled = false;
+        fetchBtn.innerHTML = "Fetch Details";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Analysis Report — {{ job.title }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>{{ job.title }}</h1>
+    <p>{{ job.company or "Company not specified" }} · Submitted {{ job.date_submitted.strftime('%d %b %Y') }}</p>
+  </div>
+  <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline">← Back to Dashboard</a>
+</div>
+
+{% if analysis %}
+  {% set circumference = 276 %}
+  {% set offset = circumference - (circumference * analysis.fraud_score) %}
+  <div class="score-panel gauge-panel {{ analysis.risk_level|lower }}">
+    <div class="gauge">
+      <svg viewBox="0 0 108 108">
+        <circle class="gauge-track" cx="54" cy="54" r="44"></circle>
+        <circle class="gauge-value" cx="54" cy="54" r="44"
+          stroke-dasharray="{{ circumference }}"
+          stroke-dashoffset="{{ offset }}"></circle>
+      </svg>
+      <div class="gauge-label">{{ (analysis.fraud_score * 100) | round(0, 'common') | int }}%</div>
+    </div>
+    <div class="score-copy">
+      <span class="badge badge-{{ analysis.risk_level|lower }}">{{ analysis.risk_level }} Risk</span>
+      <p>Fraud probability score from the detection model, based on the text and structure of this posting.</p>
+    </div>
+  </div>
+
+  {% if report %}
+    <div class="card">
+      <h3>Summary</h3>
+      <p>{{ report.summary }}</p>
+      <h3 style="margin-top:20px;">Recommendation</h3>
+      <p>{{ report.recommendation }}</p>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <h3>Submitted job details</h3>
+    <p><strong>Description:</strong><br>{{ job.description }}</p>
+    {% if job.requirements %}<p><strong>Requirements:</strong><br>{{ job.requirements }}</p>{% endif %}
+    {% if job.benefits %}<p><strong>Benefits:</strong><br>{{ job.benefits }}</p>{% endif %}
+  </div>
+
+  {% if report %}
+    <div class="card">
+      <h3>Was this analysis helpful?</h3>
+      {% if existing_feedback %}
+        <p style="color: var(--ink-500);">You already submitted feedback for this report — thanks!</p>
+      {% else %}
+        <form method="POST" action="{{ url_for('main.submit_feedback', job_id=job.job_id) }}">
+          <div class="form-group">
+            <label for="rating">Rating (1–5)</label>
+            <select id="rating" name="rating">
+              <option value="5">5 — Very helpful</option>
+              <option value="4">4</option>
+              <option value="3">3 — Somewhat helpful</option>
+              <option value="2">2</option>
+              <option value="1">1 — Not helpful</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="feedback_text">Comments (optional)</label>
+            <textarea id="feedback_text" name="feedback_text" rows="3"
+              placeholder="Was this analysis accurate? Anything we missed?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+
+{% else %}
+  <div class="card empty-state">
+    <h3>Analysis not available</h3>
+    <p>This job post hasn't been analyzed yet.</p>
+  </div>
+{% endif %}
+
+{% endblock %}

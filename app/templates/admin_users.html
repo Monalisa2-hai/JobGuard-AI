@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Manage Users — JobGuard AI{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>Registered Users</h1>
+    <p>All job seekers registered on the platform.</p>
+  </div>
+</div>
+
+{% if users %}
+  <div class="card" style="padding:0;">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Job Posts Submitted</th>
+          <th>Joined</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.job_ads|length }}</td>
+            <td>{{ user.created_at.strftime('%d %b %Y') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="card empty-state"><p>No users have registered yet.</p></div>
+{% endif %}
+
+{% endblock %}

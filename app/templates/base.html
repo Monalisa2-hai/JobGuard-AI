@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Job Fraud Detector{% endblock %}</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b1526%22/><circle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%233d7bfd%22/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <div class="navbar">
+
+    <a href="{{ url_for('main.index') }}" class="brand">
+      <span class="dot"></span> JobGuard AI
+    </a>
+
+    <button
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="Toggle menu"
+      aria-expanded="false">
+      &#9776;
+    </button>
+
+    <nav id="navMenu">
+
+      {% if current_user.is_authenticated %}
+
+        {% if current_user.is_admin %}
+
+          <a href="{{ url_for('admin.dashboard') }}"
+             class="{{ 'active' if request.endpoint == 'admin.dashboard' }}">
+             Admin Dashboard
+          </a>
+
+          <a href="{{ url_for('admin.users') }}"
+             class="{{ 'active' if request.endpoint == 'admin.users' }}">
+             Users
+          </a>
+
+          <a href="{{ url_for('admin.reports') }}"
+             class="{{ 'active' if request.endpoint == 'admin.reports' }}">
+             All Reports
+          </a>
+
+        {% else %}
+
+          <a href="{{ url_for('main.dashboard') }}"
+             class="{{ 'active' if request.endpoint == 'main.dashboard' }}">
+             Dashboard
+          </a>
+
+          <a href="{{ url_for('main.submit_job') }}"
+             class="{{ 'active' if request.endpoint == 'main.submit_job' }}">
+             Analyze a Job Post
+          </a>
+
+          <a href="{{ url_for('main.notifications') }}"
+             class="{{ 'active' if request.endpoint == 'main.notifications' }}">
+             Notifications
+          </a>
+
+        {% endif %}
+
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline">
+          Log out
+        </a>
+
+      {% else %}
+
+        <a href="{{ url_for('auth.login') }}"
+           class="{{ 'active' if request.endpoint == 'auth.login' }}">
+           Log in
+        </a>
+
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+          Get Started
+        </a>
+
+      {% endif %}
+
+    </nav>
+
+  </div>
+
+  <!-- ================= PAGE CONTENT ================= -->
+
+  <main class="page">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button type="button"
+                    onclick="this.parentElement.remove()"
+                    aria-label="Dismiss">
+              &times;
+            </button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="site-footer">
+    JobGuard AI &mdash; 2026 JobGuard AI | AI-Powered Fake Job Detection Platform | All Rights Reserved.
+  </footer>
+
+  <!-- ================= MOBILE MENU ================= -->
+
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (navToggle) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", isOpen);
+      });
+    }
+  </script>
+
+  {% block scripts %}{% endblock %}
+
+</body>
+</html>

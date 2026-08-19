@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Notifications — JobGuard AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>Notifications</h1>
+    <p>Updates on your submitted job analyses.</p>
+  </div>
+</div>
+
+{% if notes %}
+<div class="card" style="padding:0;">
+
+    <table>
+
+        <tbody>
+
+        {% for note in notes %}
+
+            <tr>
+
+                <td>
+
+                    <div>{{ note.message }}</div>
+
+                    {% if note.job_id %}
+                    <div style="margin-top:8px;">
+
+                        <a href="{{ url_for('main.job_result', job_id=note.job_id) }}"
+                           style="color:#2563eb;font-weight:600;text-decoration:none;">
+
+                            View Report →
+
+                        </a>
+
+                    </div>
+                    {% endif %}
+
+                </td>
+
+                <td style="color: var(--ink-500); white-space: nowrap;">
+
+                    {{ note.created_at.strftime('%d %b %Y, %H:%M') }}
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="card empty-state">
+
+    <h3>No notifications yet</h3>
+
+    <p>You'll see updates here once you analyze a job posting.</p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{
+  "using_sample_fallback": false,
+  "model_version": "v1.0-random_forest",
+  "n_train": 14304,
+  "n_test": 3576,
+  "accuracy": 0.9837807606263982,
+  "precision": 0.9389312977099237,
+  "recall": 0.7109826589595376,
+  "f1_score": 0.8092105263157895,
+  "confusion_matrix": [
+    [
+      3395,
+      8
+    ],
+    [
+      50,
+      123
+    ]
+  ]
+}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — JobGuard AI{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>Welcome, {{ current_user.name.split(' ')[0] }}</h1>
+    <p>Your submitted job postings and their fraud analysis results.</p>
+  </div>
+  <a href="{{ url_for('main.submit_job') }}" class="btn btn-primary">+ Analyze a Job Post</a>
+</div>
+
+{% if jobs %}
+  {% set ns = namespace(low=0, medium=0, high=0) %}
+  {% for job in jobs %}
+    {% if job.analyses %}
+      {% set risk = job.analyses[-1].risk_level %}
+      {% if risk == 'Low' %}{% set ns.low = ns.low + 1 %}
+      {% elif risk == 'Medium' %}{% set ns.medium = ns.medium + 1 %}
+      {% elif risk == 'High' %}{% set ns.high = ns.high + 1 %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="value">{{ jobs|length }}</div>
+      <div class="label">Total Submissions</div>
+    </div>
+    <div class="stat-card">
+      <div class="value" style="color: var(--risk-low);">{{ ns.low }}</div>
+      <div class="label">Low Risk</div>
+    </div>
+    <div class="stat-card">
+      <div class="value" style="color: var(--risk-medium);">{{ ns.medium }}</div>
+      <div class="label">Medium Risk</div>
+    </div>
+    <div class="stat-card">
+      <div class="value" style="color: var(--risk-high);">{{ ns.high }}</div>
+      <div class="label">High Risk</div>
+    </div>
+  </div>
+{% endif %}
+
+{% if jobs %}
+  <div class="card" style="padding:0;">
+    <table>
+      <thead>
+        <tr>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Submitted</th>
+          <th>Risk Level</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs %}
+          <tr>
+            <td>{{ job.title }}</td>
+            <td>{{ job.company or "—" }}</td>
+            <td>{{ job.date_submitted.strftime('%d %b %Y') }}</td>
+            <td>
+              {% if job.analyses %}
+                {% set risk = job.analyses[-1].risk_level %}
+                <span class="badge badge-{{ risk|lower }}">{{ risk }}</span>
+              {% else %}
+                <span class="badge badge-neutral">Pending</span>
+              {% endif %}
+            </td>
+            <td><a href="{{ url_for('main.job_result', job_id=job.job_id) }}">View report →</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="card empty-state">
+    <h3>No job posts analyzed yet</h3>
+    <p>Submit your first job advertisement to see a fraud risk analysis.</p>
+    <a href="{{ url_for('main.submit_job') }}" class="btn btn-primary">Analyze a Job Post</a>
+  </div>
+{% endif %}
+
+{% endblock %}
