@@ -101,10 +101,82 @@ Then open **http://127.0.0.1:5000** in your browser.
 - Log in with your **admin** account to see platform-wide stats, all
   registered users, and every submitted report
 
-## Database connection details
+Backend and Statistics API
+Backend
 
-- Host: localhost
-- Port: 3306
-- Database name: fake_job_detection
-- Username: root
-- Password: (whatever you put in your `.env` file)
+The backend is developed using Python and Flask. It handles user authentication, job advertisement submission, fraud analysis, database operations, reports, feedback, notifications, and administrator functions.
+The backend is started using:
+python run.py
+
+The application will be available at:
+
+http://127.0.0.1:5000
+
+Database
+
+The system uses MySQL as its relational database.
+
+Host: localhost
+Port: 3306
+Database name: fake_job_detection
+Username: root
+
+The database schema is provided in:
+
+database/schema.sql
+
+The Flask application connects to MySQL using SQLAlchemy.
+
+Statistics API Endpoint
+
+The administrator statistics are available through the following protected API endpoint:
+
+GET /admin/api/statistics
+
+When the application is running locally:
+
+http://127.0.0.1:5000/admin/api/statistics
+
+The endpoint requires an authenticated administrator account and returns the current platform statistics in JSON format.
+
+Example response:
+
+{
+    "total_users": 3,
+    "total_jobs": 15,
+    "high_risk": 1,
+    "medium_risk": 3,
+    "low_risk": 11
+}
+How the Backend Retrieves the Statistics
+
+The statistics displayed on the administrator dashboard are retrieved dynamically from the MySQL database and are not hard-coded.
+
+The Flask backend uses SQLAlchemy queries in app/admin.py to retrieve the statistics. The user table is used to count registered job seekers, the job_advertisement table is used to count submitted job advertisements, and the fraud_analysis table is used to count the different fraud risk levels.
+
+The retrieved values are returned by the Flask statistics API as a JSON response.
+
+The data flow is:
+MySQL Database
+      ↓
+SQLAlchemy Queries
+      ↓
+Flask Backend
+      ↓
+Statistics API
+      ↓
+JSON Response
+      ↓
+Administrator Dashboard
+
+Database connection details
+Host: localhost
+Port: 3306
+Database name: fake_job_detection
+Username: root
+Password: (whatever you put in your .env file)
+
+Do not upload the .env file, database passwords, API keys, or other sensitive credentials to GitHub.
+
+
+**Just copy everything inside the big box and paste it directly into `README.md`.**
