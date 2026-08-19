@@ -178,5 +178,3 @@ Password: (whatever you put in your .env file)
 
 Do not upload the .env file, database passwords, API keys, or other sensitive credentials to GitHub.
 
-
-**Just copy everything inside the big box and paste it directly into `README.md`.**
